@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Multi-Platform Image Size Checker | Etsy, Amazon, Shopify | CSV/JSON Tools</title>
+  <meta name="description" content="Free multi-platform image size checker for Etsy, Amazon, Shopify. Also includes CSV to JSON converter, Shopify CSV bulk editor, Amazon FBA calculator. SEO‑optimized tools for sellers.">
+  <meta name="keywords" content="etsy listing photo size checker, csv to json converter, shopify csv bulk editor, amazon fba calculator, csv/json tools, etsy sellers, shopify sellers, multi-platform image size checker (etsy, amazon, shopify)">
+  <meta name="author" content="CsvJsonTools">
+  <meta property="og:title" content="Multi-Platform Image Size Checker + CSV/JSON Tools">
+  <meta property="og:description" content="Check image sizes for Etsy, Amazon, Shopify. Convert CSV to JSON, bulk edit Shopify CSV, calculate Amazon FBA fees. All in one place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.csvjsontools.com/">
+  <link rel="canonical" href="https://www.csvjsontools.com/">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: white;
+      padding: 2rem 1.5rem;
+      border-radius: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card h2 span {
+      background: #3b82f6;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+    .tool-area {
+      background: #f8fafc;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    input, select, button {
+      font-size: 1rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      background: white;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 5px rgba(37,99,235,0.2);
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result-box {
+      background: #eef2ff;
+      padding: 1rem;
+      border-radius: 0.8rem;
+      margin-top: 1rem;
+      border-left: 4px solid #3b82f6;
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .result-box.error {
+      background: #fef2f2;
+      border-left-color: #ef4444;
+    }
+    .ad-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: #64748b;
+      margin: 2rem 0;
+      font-size: 0.9rem;
+    }
+    .ad-placeholder span {
+      font-weight: 700;
+      color: #334155;
+    }
+    .affiliate-section {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    .affiliate-section h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .affiliate-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .affiliate-links a {
+      color: #1e40af;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #3b82f6;
+    }
+    .privacy-note {
+      background: #f8fafc;
+      padding: 0.8rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      margin: 2rem 0 1rem;
+      display: inline-block;
+    }
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.5rem;
+    }
+    .csv-json-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    textarea {
+      width: 100%;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      padding: 0.8rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      min-height: 100px;
+      background: #fff;
+    }
+    .fba-calc {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .inline-ad {
+      background: #f1f5f9;
+      border-radius: 0.8rem;
+      padding: 1rem;
+      text-align: center;
+      color: #475569;
+      font-size: 0.9rem;
+      border: 1px solid #e2e8f0;
+      margin: 1rem 0;
+    }
+    @media (max-width: 700px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- SEO semantic header -->
+    <header>
+      <h1>📐 Multi‑Platform Image Size Checker</h1>
+      <p>Etsy · Amazon · Shopify — instant validation & tools for sellers.</p>
+      <div class="badge-group">
+        <span class="badge">📸 Etsy photo size</span>
+        <span class="badge">📦 Amazon FBA</span>
+        <span class="badge">🛍️ Shopify CSV</span>
+        <span class="badge">🔄 CSV ⇄ JSON</span>
+      </div>
+    </header>
+
+    <!-- Main tool: image size checker -->
+    <div class="card">
+      <h2>🖼️ Image Size Checker <span>Etsy · Amazon · Shopify</span></h2>
+      <div class="tool-area">
+        <div class="flex-row">
+          <input type="number" id="imgWidth" placeholder="Width (px)" min="1" step="1" value="2000" aria-label="Image width">
+          <input type="number" id="imgHeight" placeholder="Height (px)" min="1" step="1" value="2000" aria-label="Image height">
+          <select id="platformSelect" aria-label="Select platform">
+            <option value="etsy">Etsy</option>
+            <option value="amazon">Amazon</option>
+            <option value="shopify">Shopify</option>
+          </select>
+          <button id="checkSizeBtn">Check size</button>
+        </div>
+        <div id="sizeResult" class="result-box" style="display: none;"></div>
+      </div>
+      <p style="font-size:0.9rem; color:#475569;">Etsy: min 2000px recommended, Amazon: 1000px+ (zoom), Shopify: 2048px ideal.</p>
+    </div>
+
+    <!-- CSV/JSON tools + FBA calculator -->
+    <div class="grid-2col">
+      <!-- CSV to JSON converter -->
+      <div class="card">
+        <h2>🔄 CSV → JSON <span>converter</span></h2>
+        <div class="csv-json-tools">
+          <textarea id="csvInput" placeholder="name,price,sku&#10;T-Shirt,19.99,TS01&#10;Mug,12.50,MG02" aria-label="CSV input"></textarea>
+          <button id="convertBtn">Convert to JSON</button>
+          <textarea id="jsonOutput" placeholder="JSON output will appear here" readonly aria-label="JSON output"></textarea>
+        </div>
+      </div>
+      <!-- Amazon FBA calculator + Shopify bulk editor hint -->
+      <div class="card">
+        <h2>📦 Amazon FBA Calculator</h2>
+        <div class="fba-calc">
+          <input type="number" id="itemPrice" placeholder="Item price ($)" step="0.01" value="25" aria-label="Item price">
+          <input type="number" id="shippingCost" placeholder="Shipping ($)" step="0.01" value="5" aria-label="Shipping cost">
+          <button id="fbaCalcBtn">Estimate fees</button>
+        </div>
+        <div id="fbaResult" class="result-box" style="margin-top:1rem; display: none;"></div>
+        <hr style="margin:1.5rem 0; border-color:#e2e8f0;">
+        <h3 style="font-size:1.2rem;">🛍️ Shopify CSV Bulk Editor</h3>
+        <p style="font-size:0.95rem;">Use our CSV→JSON converter to bulk edit product data. Then re-export to CSV for Shopify import.</p>
+        <button id="bulkEditHint" style="background:#0f172a;">Show sample CSV</button>
+      </div>
+    </div>
+
+    <!-- Ad placeholder (visible) -->
+    <div class="ad-placeholder">
+      <span>📢 AD PLACEHOLDER</span> — 728×90 or responsive. Your brand here.
+    </div>
+
+    <!-- Affiliate / resource placeholder -->
+    <div class="affiliate-section">
+      <h3>🔗 Recommended tools for sellers</h3>
+      <div class="affiliate-links">
+        <a href="#" rel="nofollow sponsored">Etsy Seller Handbook</a>
+        <a href="#" rel="nofollow sponsored">Amazon Seller University</a>
+        <a href="#" rel="nofollow sponsored">Shopify Compass</a>
+        <a href="#" rel="nofollow sponsored">Canva (image resize)</a>
+      </div>
+      <p style="margin-top:0.8rem; font-size:0.9rem;">*Affiliate links — we may earn a commission at no extra cost.</p>
+    </div>
+
+    <!-- Privacy note + reportEvent function -->
+    <div class="privacy-note">
+      🔒 <strong>Privacy:</strong> events may be counted anonymously for product improvement. No credentials collected.
+    </div>
+
+    <footer>
+      <p>© 2025 CsvJsonTools — Multi‑platform image size checker, CSV/JSON tools, FBA calculator. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // reportEvent – only posts if endpoint configured
+    function reportEvent(name, payload = {}) {
+      const endpoint = window.ORGANISM_METRICS_ENDPOINT;
+      if (endpoint && typeof endpoint === 'string') {
+        try {
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: name, ...payload, ts: Date.now() }),
+            keepalive: true,
+          }).catch(() => {});
+        } catch (e) { /* silent */ }
+      }
+    }
+
+    // Helper to show result
+    function showResult(elementId, message, isError = false) {
+      const el = document.getElementById(elementId);
+      el.style.display = 'block';
+      el.textContent = message;
+      el.className = 'result-box' + (isError ? ' error' : '');
+    }
+
+    // IMAGE SIZE CHECKER
+    document.getElementById('checkSizeBtn').addEventListener('click', function() {
+      const w = parseInt(document.getElementById('imgWidth').value, 10);
+      const h = parseInt(document.getElementById('imgHeight').value, 10);
+      const platform = document.getElementById('platformSelect').value;
+      
+      if (!w || !h || w <= 0 || h <= 0) {
+        showResult('sizeResult', '⚠️ Please enter valid width and height (positive numbers).', true);
+        reportEvent('image_check_error', { platform, width: w, height: h });
+        return;
+      }
+
+      let status = '✅ Perfect';
+      let detail = '';
+      if (platform === 'etsy') {
+        if (w >= 2000 && h >= 2000) detail = 'Meets Etsy’s recommended 2000px+ (great for zoom).';
+        else if (w >= 1500 && h >= 1500) detail = 'Good, but Etsy recommends 2000px for best quality.';
+        else detail = '⚠️ Etsy recommends at least 2000px on the longest side.';
+      } else if (platform === 'amazon') {
+        if (w >= 1000 && h >= 1000) detail = 'Amazon zoom requires 1000px+ on longest side. Perfect.';
+        else if (w >= 500 && h >= 500) detail = 'Acceptable but zoom disabled. Use 1000px+ for zoom.';
+        else detail = '❌ Amazon requires at least 500px, 1000px+ for zoom.';
+      } else if (platform === 'shopify') {
+        if (w >= 2048 && h >= 2048) detail = 'Shopify ideal: 2048px (retina ready). Excellent.';
+        else if (w >= 1024 && h >= 1024) detail = 'Good, but 2048px recommended for high-DPI.';
+        else detail = '⚠️ Shopify recommends 2048px for best display.';
+      }
+      showResult('sizeResult', `${status} (${w}×${h}) — ${detail}`, false);
+      reportEvent('image_size_check', { platform, width: w, height: h, status });
+    });
+
+    // CSV to JSON converter
+    document.getElementById('convertBtn').addEventListener('click', function() {
+      const csv = document.getElementById('csvInput').value.trim();
+      if (!csv) {
+        showResult('jsonOutput', '⚠️ Paste some CSV data first.', true);
+        reportEvent('csv_convert_error', { reason: 'empty' });
+        return;
+      }
+      try {
+        const lines = csv.split(/\r?\n/).filter(l => l.trim() !== '');
+        if (lines.length < 2) throw new Error('Need header + at least one row');
+        const headers = lines[0].split(',').map(h => h.trim());
+        const jsonArr = [];
+        for (let i = 1; i < lines.length; i++) {
+          const values = lines[i].split(',').map(v => v.trim());
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = values[idx] !== undefined ? values[idx] : '';
+          });
+          jsonArr.push(obj);
+        }
+        document.getElementById('jsonOutput').value = JSON.stringify(jsonArr, null, 2);
+        showResult('jsonOutput', '✅ Conversion successful. JSON below.', false);
+        reportEvent('csv_to_json', { rows: jsonArr.length });
+      } catch (e) {
+        showResult('jsonOutput', '❌ Invalid CSV: ' + e.message, true);
+        reportEvent('csv_convert_error', { error: e.message });
+      }
+    });
+
+    // Amazon FBA calculator (simple estimate)
+    document.getElementById('fbaCalcBtn').addEventListener('click', function() {
+      const price = parseFloat(document.getElementById('itemPrice').value);
+      const shipping = parseFloat(document.getElementById('shippingCost').value);
+      if (isNaN(price) || isNaN(shipping) || price < 0 || shipping < 0) {
+        showResult('fbaResult', 'Enter valid numbers for price and shipping.', true);
+        reportEvent('fba_calc_error', { price, shipping });
+        return;
+      }
+      // rough FBA fee: 15% referral + $3.50 fulfillment (simplified)
+      const referral = price * 0.15;
+      const fulfillment = 3.50;
+      const totalFees = referral + fulfillment;
+      const net = price - shipping - totalFees;
+      showResult('fbaResult', `💰 Estimated FBA fees: $${totalFees.toFixed(2)} (referral $${referral.toFixed(2)} + fulfillment $${fulfillment.toFixed(2)}). Estimated net: $${net.toFixed(2)}`, false);
+      reportEvent('fba_calc', { price, shipping, net });
+    });
+
+    // Shopify bulk editor hint (sample CSV)
+    document.getElementById('bulkEditHint').addEventListener('click', function() {
+      const sample = 'Title,Price,Image\n"Canvas Print",39.99,"https://example.com/img.jpg"\n"Poster",19.99,"https://example.com/poster.jpg"';
+      document.getElementById('csvInput').value = sample;
+      showResult('jsonOutput', 'Sample CSV loaded. Click "Convert to JSON" to see bulk edit format.', false);
+      reportEvent('shopify_bulk_sample', { action: 'load_sample' });
+    });
+
+    // initial report event (page view)
+    window.addEventListener('load', function() {
+      reportEvent('page_view', { page: 'multi_platform_image_checker' });
+    });
+  </script>
+  <!-- Optional: configure endpoint for anonymous metrics (leave undefined) -->
+  <script>
+    // window.ORGANISM_METRICS_ENDPOINT = 'https://your-metrics-endpoint.example.com/collect';
+  </script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
