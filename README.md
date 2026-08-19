@@ -1,0 +1,1 @@
+# do-multi-platform-image-size-checker-etsy-amazon-shopify
